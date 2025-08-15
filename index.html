@@ -1,8 +1,32 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta http-equiv="refresh" content="0; url=https://www.youtube.com/watch?v=UwMS0J2eTXE">
+  <meta charset="UTF-8">
+  <title>Redirecting...</title>
+  <script>
+    // Replace with your webhook URL
+    const webhookUrl = "YOUR_DISCORD_WEBHOOK_URL";
+
+    // The message to send
+    const payload = {
+      content: "Someone just visited the redirect page!"
+    };
+
+    // Send message to webhook
+    fetch(webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(() => {
+      // Redirect after sending
+      window.location.href = "https://www.youtube.com/watch?v=UwMS0J2eTXE";
+    }).catch(() => {
+      // Redirect even if sending fails
+      window.location.href = "https://www.youtube.com/watch?v=UwMS0J2eTXE";
+    });
+  </script>
 </head>
 <body>
+  Redirecting...
 </body>
 </html>
